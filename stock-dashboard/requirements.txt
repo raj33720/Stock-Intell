@@ -1,0 +1,7 @@
+fastapi
+numpy
+pandas
+pydantic
+sqlalchemy
+uvicorn
+yfinance

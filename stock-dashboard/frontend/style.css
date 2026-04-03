@@ -1,0 +1,292 @@
+﻿:root {
+    --bg: #07111f;
+    --bg-soft: #0f1b2d;
+    --panel: rgba(9, 18, 31, 0.88);
+    --panel-border: rgba(148, 163, 184, 0.16);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #f97316;
+    --accent-soft: rgba(249, 115, 22, 0.12);
+    --teal: #0f766e;
+    --shadow: 0 24px 60px rgba(2, 6, 23, 0.45);
+    --radius: 22px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at top left, rgba(249, 115, 22, 0.18), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.2), transparent 28%),
+        linear-gradient(135deg, #040b14 0%, #07111f 50%, #0b1726 100%);
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    padding: 24px;
+}
+
+.sidebar,
+.hero-card,
+.chart-card,
+.info-card,
+.prediction-card {
+    border: 1px solid var(--panel-border);
+    border-radius: var(--radius);
+    background: var(--panel);
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+}
+
+.brand h1,
+.hero-card h2,
+.section-heading h3 {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: 0.02em;
+}
+
+.brand p,
+.section-heading p,
+.subcopy,
+#status-text {
+    color: var(--muted);
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: #fdba74;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.75rem;
+}
+
+.panel {
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(15, 23, 42, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.08);
+}
+
+.panel-heading,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.panel-heading h2,
+.section-heading h3 {
+    font-size: 1.05rem;
+}
+
+.company-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.company-item {
+    width: 100%;
+    border: 1px solid transparent;
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: rgba(30, 41, 59, 0.66);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.company-item:hover,
+.company-item.active {
+    transform: translateX(4px);
+    border-color: rgba(249, 115, 22, 0.5);
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(15, 23, 42, 0.82));
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.hero-card {
+    display: flex;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 24px;
+}
+
+.controls {
+    display: flex;
+    gap: 14px;
+    align-items: end;
+    flex-wrap: wrap;
+}
+
+.controls label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+select {
+    min-width: 170px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 12px;
+    padding: 11px 12px;
+    background: rgba(15, 23, 42, 0.9);
+    color: var(--text);
+}
+
+.chart-card,
+.info-card,
+.prediction-card {
+    padding: 24px;
+}
+
+.chart-card {
+    min-height: 430px;
+}
+
+#price-chart {
+    width: 100%;
+    height: 320px !important;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.metric-grid,
+.prediction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px;
+}
+
+.metric,
+.prediction-item {
+    padding: 16px;
+    border-radius: 16px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.metric span,
+.prediction-item span,
+.metric small {
+    display: block;
+    color: var(--muted);
+}
+
+.metric strong,
+.prediction-item strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 1.15rem;
+}
+
+.comparison strong {
+    color: #fdba74;
+}
+
+.empty-state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.movers-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.mover-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.mover-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.52);
+}
+
+.hidden {
+    display: none;
+}
+
+.error-text {
+    color: #fca5a5;
+}
+
+@media (max-width: 1080px) {
+    .app-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        order: 2;
+    }
+
+    .content {
+        order: 1;
+    }
+}
+
+@media (max-width: 720px) {
+    .app-shell {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .hero-card {
+        flex-direction: column;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .controls,
+    .controls label,
+    select {
+        width: 100%;
+    }
+}

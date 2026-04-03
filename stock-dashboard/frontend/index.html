@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Data Intelligence Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <p class="eyebrow">Production Demo</p>
+                <h1>Stock Data Intelligence Dashboard</h1>
+                <p class="subcopy">Browse companies, compare momentum, and inspect recent closing-price trends.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>Companies</h2>
+                    <span id="company-count">0</span>
+                </div>
+                <div id="company-list" class="company-list"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h2>Top Movers</h2>
+                </div>
+                <div class="movers-grid">
+                    <div>
+                        <h3>Gainers</h3>
+                        <ul id="gainers-list" class="mover-list"></ul>
+                    </div>
+                    <div>
+                        <h3>Losers</h3>
+                        <ul id="losers-list" class="mover-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <section class="hero-card">
+                <div>
+                    <p class="eyebrow">Analytics Workspace</p>
+                    <h2 id="selected-symbol">Select a company</h2>
+                    <p id="status-text">Loading data...</p>
+                </div>
+
+                <div class="controls">
+                    <label>
+                        <span>Range</span>
+                        <select id="range-select">
+                            <option value="30">Last 30 days</option>
+                            <option value="90">Last 90 days</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        <span>Compare With</span>
+                        <select id="compare-select">
+                            <option value="">None</option>
+                        </select>
+                    </label>
+                </div>
+            </section>
+
+            <section class="chart-card">
+                <div class="section-heading">
+                    <h3>Closing Price Trend</h3>
+                    <p>Daily close prices with an optional comparison overlay.</p>
+                </div>
+                <canvas id="price-chart" aria-label="Stock price chart"></canvas>
+                <p id="chart-fallback" class="hidden error-text">Chart.js failed to load. Check your internet connection or add Chart.js locally.</p>
+            </section>
+
+            <section class="cards-grid">
+                <article class="info-card">
+                    <div class="section-heading">
+                        <h3>Summary</h3>
+                        <p>Trailing metrics for the selected symbol.</p>
+                    </div>
+                    <div id="summary-grid" class="metric-grid"></div>
+                </article>
+
+                <article class="info-card">
+                    <div class="section-heading">
+                        <h3>Comparison Snapshot</h3>
+                        <p>Average return, volatility, and latest close.</p>
+                    </div>
+                    <div id="compare-grid" class="metric-grid empty-state">
+                        Choose a second company to compare.
+                    </div>
+                </article>
+            </section>
+
+            <section class="prediction-card">
+                <div class="section-heading">
+                    <h3>5-Day Linear Regression Prediction</h3>
+                    <p>Simple next-step forecast based on the latest closing-price trend.</p>
+                </div>
+                <div id="prediction-grid" class="prediction-grid"></div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
